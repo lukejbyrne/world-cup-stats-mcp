@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "world-cup-stats": {
+      "type": "stdio",
+      "command": "/opt/homebrew/bin/uv",
+      "args": [
+        "--directory",
+        "/Users/lukebyrne/Documents/builds/world-cup-stats-mcp",
+        "run",
+        "--no-editable",
+        "world-cup-stats-mcp"
+      ]
+    }
+  }
+}

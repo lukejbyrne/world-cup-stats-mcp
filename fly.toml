@@ -1,0 +1,32 @@
+app = "world-cup-mcp-luke"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  LOG_LEVEL = "INFO"
+  MCP_ALLOWED_HOSTS = "world-cup-mcp-luke.fly.dev"
+  MCP_PUBLIC_BASE_URL = "https://world-cup-mcp-luke.fly.dev"
+  MCP_TRANSPORT = "streamable-http"
+  PORT = "8000"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "256mb"
